@@ -179,12 +179,28 @@ Grok is AGPL-licensed, so this backend is kept server-only and optional in Cargo
 The Docker image enables `jpeg2000-grok-ffi`, which includes both the direct Grok FFI backend and
 the direct OpenJPEG FFI backend. The production default is the hybrid `auto` mode: Grok handles
 reduced JP2 regions, while OpenJPEG handles full-resolution requests and large-tile master files;
-either backend can also be selected explicitly. Docker builds pin Grok to upstream release `v20.4.25`
-(annotated tag `ec841d383151c16f060d12c4f645193ca96bdbef`, source commit
-`46ab34dee9590dcd97026e40e9ecd9383706bcad`), which retains the lossy RPCL
+either backend can also be selected explicitly. Docker builds pin Grok to upstream release `v21.0.0`
+(annotated tag `15b7d93c65f3b41b63a80413fdb15105d2a74479`, source commit
+`cd6d8232c737d9bea601edc6753f5ca0300c2522`), which retains the lossy RPCL
 region/reduce fix and adds memory, thread-affinity, plugin-fallback and precinct-intersection fixes
 from the 20.4.x series. Both FFI paths avoid spawning external
 codec processes or writing temporary PNM files.
+
+The `0.3.9` release updates Grok to `21.0.0` without changing Rust dependency
+versions, the hybrid `auto` policy, or the explicit `GRK_MERCURY=0` default.
+Grok's new `libgrokj2k.so.2` ABI and positioned-read callback require rebuilding
+the server and its generated bindings together; do not replace only the shared
+library in an older image. Mercury is evaluated separately with
+`docker run -e GRK_MERCURY=1 ...`, not silently enabled during the upgrade.
+All 67 Linux workspace tests and the classic-mode matrix (350 PNG responses,
+280 RGBA comparisons and 84 concurrent responses) passed. Classic and hybrid
+outputs remain pixel-exact against `0.3.8`; aggregate HTTP latency is similar.
+Forced classic Grok's mixed-suite peak RSS increased from about 86 to 154 MiB,
+while hybrid RSS remained similar. Mercury stays optional: two full1024 outputs
+have a single pixel differing from historical output by two RGB levels, though
+both remain within one level of OpenJPEG. This is not the earlier block/stripe
+corruption, but it misses our conservative historical-output gate. See the
+[Grok 21 verification and benchmarks](docs/benchmarks/2026-11-27-grok.md).
 
 The `0.3.8` release updates Grok to `20.4.25` without changing the hybrid
 `auto` policy or the classic-Grok `GRK_MERCURY=0` default. The z2000 benchmark
@@ -224,7 +240,7 @@ For a fully local build and full workspace test run:
 docker buildx build --target verify --output type=cacheonly `
   --build-arg GIGATIFF_BUILD_JOBS=4 .
 docker build --pull --build-arg GIGATIFF_BUILD_JOBS=4 `
-  -t localhost/gigatiff-server:0.3.8 -t gigatiff-server:local .
+  -t localhost/gigatiff-server:0.3.9 -t gigatiff-server:local .
 ```
 
 The server stores encoded IIIF region/tile responses in a persistent cache. By default this is the
@@ -1441,7 +1457,7 @@ Useful next steps for the image server:
   with representative reduced, full-resolution, small-tile, and 4096 px master requests,
 - validate the measured `GRK_MERCURY=0` opt-out on large masters and native Linux, and profile
   the embedded Mercury planning/decode path before broad production deployment,
-- extend the Grok 20.4.25/OpenJPEG benchmark across more archival masters, output sizes, and repeated
+- extend the Grok 21.0.0/OpenJPEG benchmark across more archival masters, output sizes, and repeated
   warm-cache OpenSeadragon navigation before relaxing conservative backend routing,
 - fix and add regression coverage for nonsequential scanline reads in compressed multi-row TIFF strips,
 - tune the direct OpenJPEG FFI path further, especially adaptive thread count, reduction choice, and
