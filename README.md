@@ -202,6 +202,16 @@ both remain within one level of OpenJPEG. This is not the earlier block/stripe
 corruption, but it misses our conservative historical-output gate. See the
 [Grok 21 verification and benchmarks](docs/benchmarks/2026-11-27-grok.md).
 
+The public Linux `amd64` image is `ghcr.io/bezverec/gigatiff-server:0.3.9`,
+with SPDX SBOM and SLSA provenance. Its immutable OCI index digest is
+`sha256:cdb409b49db042d7c61beb7c73ac93048fba32578450e9d4b94aecc8affe48bb`;
+the image source revision is `89e0b44c3898d291e676c0136afc996fe2639013`.
+It was published with the
+[stack-0.1.20 workflow](https://github.com/bezverec/gigatiff-kramerius-stack/actions/runs/46011012078)
+on 2026-11-27. Publication does not deploy or restart ZimaBoard.
+The actual published artifact passed the same 350-response, 280-comparison and
+84-concurrent-response quality matrix again, with zero failed comparisons.
+
 The `0.3.8` release updates Grok to `20.4.25` without changing the hybrid
 `auto` policy or the classic-Grok `GRK_MERCURY=0` default. The z2000 benchmark
 adapter remains a separate local experiment and is not included in this release.
@@ -209,7 +219,7 @@ It passed 67 Linux workspace tests and 280 full-pixel RGBA comparisons across
 six JP2 regressions and an uncompressed RGB8 TIFF. The tested outputs are
 pixel-exact against `0.3.7`; no material aggregate HTTP latency change was
 measured. See the [release verification and benchmarks](docs/benchmarks/2026-11-11-grok.md).
-The public Linux `amd64` image is `ghcr.io/bezverec/gigatiff-server:0.3.8`,
+The previous public Linux `amd64` image is `ghcr.io/bezverec/gigatiff-server:0.3.8`,
 with SPDX SBOM and SLSA provenance. Its immutable OCI index digest is
 `sha256:ec53ca6139feee7d65743937fc74931220faf2d7a42adf8c4187af065528a9a5`;
 the image source revision is `d75c529e2178b3985672285b7a20ef0517950425`.
