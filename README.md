@@ -186,7 +186,7 @@ region/reduce fix and adds memory, thread-affinity, plugin-fallback and precinct
 from the 20.4.x series. Both FFI paths avoid spawning external
 codec processes or writing temporary PNM files.
 
-The `0.3.10` release preparation updates Grok to `21.2.0`; Rust dependency versions
+The `0.3.10` release updates Grok to `21.2.0`; Rust dependency versions
 and the hybrid decoder policy are unchanged. Grok now uses `libgrokj2k.so.3`,
 so both native code and generated bindings must be rebuilt. Its single-threaded
 decode changes and Mercury window fixes are checked separately against the
@@ -202,6 +202,15 @@ retaining exact reversible-JP2/TIFF, alpha and concurrency checks. Fixture
 classification is SHA-256-bound and reviewed with Grok dump, not guessed from
 filenames. The original zero-tolerance diagnostic failures remain recorded.
 Mercury's two-level differences are not accepted; it stays disabled.
+The public Linux `amd64` image is `ghcr.io/bezverec/gigatiff-server:0.3.10`,
+OCI index `sha256:76fc0242475f077c689a27ded2d5d464e9a579b67c936f6420954602a0deaebe`,
+from source `c2cce6b29d4ef9263579c50a8fdba20e94892d5e`, with SPDX SBOM and
+SLSA provenance. The [publication workflow](https://github.com/bezverec/gigatiff-kramerius-stack/actions/runs/48296591414)
+completed successfully. The actual published image passed a fresh 350-response,
+280-comparison and 84-concurrent-response quality run under the approved lossy-only
+policy. The original 50 strict historical mismatches are retained, not relabeled.
+It is deployed on ZimaBoard with hybrid `auto` and `GRK_MERCURY=0`; see the
+[deployment record](https://github.com/bezverec/gigatiff-kramerius-stack/blob/main/ops/deployments/2026-12-09-zimaboard.md).
 Use disabled caching or a fresh cache directory
 and shared-cache namespace when comparing codec versions; changing the namespace
 alone does not invalidate existing disk-cache files.
@@ -222,7 +231,7 @@ both remain within one level of OpenJPEG. This is not the earlier block/stripe
 corruption, but it misses our conservative historical-output gate. See the
 [Grok 21 verification and benchmarks](docs/benchmarks/2026-11-27-grok.md).
 
-The public Linux `amd64` image is `ghcr.io/bezverec/gigatiff-server:0.3.9`,
+The previous public Linux `amd64` image is `ghcr.io/bezverec/gigatiff-server:0.3.9`,
 with SPDX SBOM and SLSA provenance. Its immutable OCI index digest is
 `sha256:cdb409b49db042d7c61beb7c73ac93048fba32578450e9d4b94aecc8affe48bb`;
 the image source revision is `89e0b44c3898d291e676c0136afc996fe2639013`.

@@ -8,3 +8,7 @@
 *.jp2
 *.profraw
 *.profdata
+
+# Python release-policy test artifacts.
+__pycache__/
+*.pyc
