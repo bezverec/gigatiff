@@ -1,0 +1,12 @@
+{
+  "classification_evidence": "Grok 21.2.0 grk_dump -i SOURCE: component qmfbid and qntsty; TIFF is generated uncompressed RGB8. No filename-based inference.",
+  "fixtures": [
+    {"id":"cnb_user_bug.jp2","sha256":"11122b60f4b4c61f5ebac33eac82fdb4771b3e225d89f7ff509b985ee8f41692","format":"jp2","qmfbid":[0,0,0],"qntsty":[2,2,2]},
+    {"id":"mc_vkol-00b10d_0001.jp2","sha256":"60c62cdde0092a3718fe69bbdd28fe689098915282f9242f710476228a6d5ba5","format":"jp2","qmfbid":[1,1,1],"qntsty":[0,0,0]},
+    {"id":"newspaper_master.jp2","sha256":"e5c3f9e07693e1460301e1f8ee75935c705f120c116f758d72e83ff2e6f9ceaa","format":"jp2","qmfbid":[1,1,1],"qntsty":[0,0,0]},
+    {"id":"newspaper_user.jp2","sha256":"a0d198403357f8655279c5003b35766679be86f6a6edf39638b235b230b63c90","format":"jp2","qmfbid":[0,0,0],"qntsty":[2,2,2]},
+    {"id":"small_master.jp2","sha256":"9301549594d3595e98380c03e6746d1902111ff1d8fd302fd2fc1fbc335dd13b","format":"jp2","qmfbid":[1,1,1],"qntsty":[0,0,0]},
+    {"id":"small_user.jp2","sha256":"772fbec3faa8a3043ad000d01e61992dd1175a9ac962d0ab01b72d7bfae0a64e","format":"jp2","qmfbid":[0,0,0],"qntsty":[2,2,2]},
+    {"id":"pattern.tif","sha256":"0c96d34ef5f611a5d52810a41987e899a3738ddd5a3c2b29b04b6383c80e9a2c","format":"tiff"}
+  ]
+}
