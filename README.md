@@ -179,15 +179,24 @@ Grok is AGPL-licensed, so this backend is kept server-only and optional in Cargo
 The Docker image enables `jpeg2000-grok-ffi`, which includes both the direct Grok FFI backend and
 the direct OpenJPEG FFI backend. The production default is the hybrid `auto` mode: Grok handles
 reduced JP2 regions, while OpenJPEG handles full-resolution requests and large-tile master files;
-either backend can also be selected explicitly. Local server `0.3.11` builds pin
+either backend can also be selected explicitly. Server `0.3.11` builds pin
 [Grok v22.1.0](https://github.com/GrokImageCompression/grok/releases/tag/v22.1.0)
 (annotated tag `4bdc1c798de04538c74f84f4750356b4f4f74b1a`, source commit
 `fc215176c6b91d1ba4ae7c22be2bbf429dc40931`). Rebuild the native library and
 Rust bindings together: Grok 22 changes the callback API and uses
 `libgrokj2k.so.4`. GigaTIFF uses a file path rather than a custom read callback.
-Hybrid `auto` and `GRK_MERCURY=0` remain the defaults. This local build is not
-a new GHCR publication. Both FFI paths avoid spawning external
+Hybrid `auto` and `GRK_MERCURY=0` remain the defaults. Both FFI paths avoid spawning external
 codec processes or writing temporary PNM files.
+
+The [stack-0.1.22 workflow](https://github.com/bezverec/gigatiff-kramerius-stack/actions/runs/50752539439)
+published `ghcr.io/bezverec/gigatiff-server:0.3.11` for Linux amd64 from revision
+`47451cdc38992cb4d80154a97f9186bd853d0c91`. Its immutable OCI index digest is
+`sha256:8b633df3220408bd4577af6aff0ca79449dfb3ea03a70afc57044c2b6f6b321e`.
+The published artifact passed 350 PNG requests, 280 RGBA comparisons and
+84 concurrent checks. Historical Grok and hybrid outputs matched 0.3.10 exactly
+on this corpus. Six uncached PNGs on ZimaBoard matched the local build
+byte for byte before the [GHCR rollout](https://github.com/bezverec/gigatiff-kramerius-stack/blob/main/ops/deployments/2026-12-21-zimaboard.md).
+These were quality checks, not a new performance benchmark.
 
 The `0.3.10` release updates Grok to `21.2.0`; Rust dependency versions
 and the hybrid decoder policy are unchanged. Grok now uses `libgrokj2k.so.3`,
@@ -205,7 +214,7 @@ retaining exact reversible-JP2/TIFF, alpha and concurrency checks. Fixture
 classification is SHA-256-bound and reviewed with Grok dump, not guessed from
 filenames. The original zero-tolerance diagnostic failures remain recorded.
 Mercury's two-level differences are not accepted; it stays disabled.
-The public Linux `amd64` image is `ghcr.io/bezverec/gigatiff-server:0.3.10`,
+The previous public Linux `amd64` image is `ghcr.io/bezverec/gigatiff-server:0.3.10`,
 OCI index `sha256:76fc0242475f077c689a27ded2d5d464e9a579b67c936f6420954602a0deaebe`,
 from source `c2cce6b29d4ef9263579c50a8fdba20e94892d5e`, with SPDX SBOM and
 SLSA provenance. The [publication workflow](https://github.com/bezverec/gigatiff-kramerius-stack/actions/runs/48296591414)
