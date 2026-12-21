@@ -179,11 +179,14 @@ Grok is AGPL-licensed, so this backend is kept server-only and optional in Cargo
 The Docker image enables `jpeg2000-grok-ffi`, which includes both the direct Grok FFI backend and
 the direct OpenJPEG FFI backend. The production default is the hybrid `auto` mode: Grok handles
 reduced JP2 regions, while OpenJPEG handles full-resolution requests and large-tile master files;
-either backend can also be selected explicitly. Docker builds pin Grok to upstream release `v21.2.0`
-(annotated tag `85577d6b63c0fbf77a5b12b8cc934258a2c6b324`, source commit
-`115902de775aa0a732a4a096c396024c92d2dbf6`), which retains the lossy RPCL
-region/reduce fix and adds memory, thread-affinity, plugin-fallback and precinct-intersection fixes
-from the 20.4.x series. Both FFI paths avoid spawning external
+either backend can also be selected explicitly. Local server `0.3.11` builds pin
+[Grok v22.1.0](https://github.com/GrokImageCompression/grok/releases/tag/v22.1.0)
+(annotated tag `4bdc1c798de04538c74f84f4750356b4f4f74b1a`, source commit
+`fc215176c6b91d1ba4ae7c22be2bbf429dc40931`). Rebuild the native library and
+Rust bindings together: Grok 22 changes the callback API and uses
+`libgrokj2k.so.4`. GigaTIFF uses a file path rather than a custom read callback.
+Hybrid `auto` and `GRK_MERCURY=0` remain the defaults. This local build is not
+a new GHCR publication. Both FFI paths avoid spawning external
 codec processes or writing temporary PNM files.
 
 The `0.3.10` release updates Grok to `21.2.0`; Rust dependency versions
@@ -279,7 +282,7 @@ For a fully local build and full workspace test run:
 docker buildx build --target verify --output type=cacheonly `
   --build-arg GIGATIFF_BUILD_JOBS=4 .
 docker build --pull --build-arg GIGATIFF_BUILD_JOBS=4 `
-  -t localhost/gigatiff-server:0.3.10 -t gigatiff-server:local .
+  -t localhost/gigatiff-server:0.3.11 -t gigatiff-server:local .
 ```
 
 The server stores encoded IIIF region/tile responses in a persistent cache. By default this is the
